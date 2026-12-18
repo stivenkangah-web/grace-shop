@@ -1,0 +1,1000 @@
+﻿```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grâce Shop — Boutique en ligne Abidjan | Paiement Mobile Money</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts : Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            cream: '#FAF8F5',
+                            beige: '#F3EEE6',
+                            gold: '#C5A059',
+                            'gold-dark': '#9E7D3B',
+                            'gold-light': '#F7F1E3',
+                            dark: '#161616',
+                            charcoal: '#2A2A2A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animations fluides */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bump {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.22); }
+        }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out forwards; }
+        .animate-bump { animation: bump 0.3s ease-out; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-charcoal font-sans antialiased selection:bg-brand-gold selection:text-white">
+
+    <!-- Bandeau supérieur -->
+    <div class="bg-brand-dark text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <i class="fa-solid fa-truck-fast text-brand-gold mr-1.5"></i>
+        Livraison rapide à Abidjan &amp; Grand-Bassam • Paiement <span class="text-brand-gold font-semibold">Wave, Orange, MTN, Moov &amp; Cash</span>
+    </div>
+
+    <!-- En-tête fixe -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-neutral-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-6">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 flex-shrink-0 group">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-dark text-brand-gold flex items-center justify-center font-serif font-bold text-xl shadow-sm group-hover:bg-brand-gold group-hover:text-brand-dark transition-colors">
+                        G
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-lg sm:text-2xl text-brand-dark leading-none block">Grâce Shop</span>
+                        <span class="text-[10px] uppercase tracking-widest text-brand-gold-dark font-semibold block">Abidjan • Côte d'Ivoire</span>
+                    </div>
+                </a>
+
+                <!-- Barre de recherche (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md">
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 text-sm"></i>
+                        <input type="text" id="searchDesktop" placeholder="Rechercher un sac, gaine, mocassin, sneakers..."
+                            class="w-full pl-11 pr-4 py-2.5 rounded-full bg-brand-cream border border-neutral-200 focus:bg-white focus:border-brand-gold focus:outline-none focus:ring-2 focus:ring-brand-gold/20 text-sm transition-all">
+                    </div>
+                </div>
+
+                <!-- Bouton Panier -->
+                <button id="openCartBtn" aria-label="Ouvrir le panier"
+                    class="flex items-center gap-2.5 bg-brand-dark hover:bg-brand-charcoal text-white px-4 py-2.5 rounded-full transition-all shadow-sm active:scale-95">
+                    <i class="fa-solid fa-bag-shopping text-brand-gold"></i>
+                    <span class="hidden sm:inline text-sm font-medium">Panier</span>
+                    <span id="cartBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold bg-brand-gold text-brand-dark rounded-full">0</span>
+                </button>
+            </div>
+
+            <!-- Barre de recherche (Mobile) -->
+            <div class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-sm"></i>
+                    <input type="text" id="searchMobile" placeholder="Rechercher un article..."
+                        class="w-full pl-10 pr-4 py-2 rounded-full bg-brand-cream border border-neutral-200 focus:bg-white focus:border-brand-gold focus:outline-none text-sm">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section Héro -->
+    <section class="relative bg-brand-dark text-white overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-black via-brand-dark to-brand-charcoal"></div>
+        <div class="absolute -top-24 -right-24 w-80 h-80 bg-brand-gold/15 rounded-full blur-3xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                <div class="max-w-2xl space-y-3">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-brand-gold/40 text-brand-gold text-xs font-medium">
+                        <i class="fa-solid fa-crown"></i>
+                        Collection Luxe &amp; Tendance — Abidjan
+                    </span>
+                    <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+                        L'élégance accessible livrée <span class="text-brand-gold italic">chez vous</span>
+                    </h1>
+                    <p class="text-neutral-300 text-sm sm:text-base">
+                        Sacs de luxe, gaines sculptantes et chaussures homme. Commandez facilement via WhatsApp et payez par Mobile Money ou à la livraison.
+                    </p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 text-xs font-semibold">
+                    <span class="px-3 py-1.5 rounded-lg bg-[#1DC2F2]/20 text-[#66DBFF] border border-[#1DC2F2]/30">Wave</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-[#FF7900]/20 text-[#FFA852] border border-[#FF7900]/30">Orange Money</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-[#FFCC00]/20 text-[#FFE066] border border-[#FFCC00]/30">MTN MoMo</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-[#0066CC]/25 text-[#80BFFF] border border-[#0066CC]/40">Moov Money</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white border border-white/20">Cash à la livraison</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalogue principal -->
+    <main id="catalogue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <!-- Filtres par catégorie -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-widest text-brand-gold-dark">Notre Sélection</p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-brand-dark mt-0.5">Catalogue Grâce Shop</h2>
+            </div>
+            <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Boutons injectés par JS -->
+            </div>
+        </div>
+
+        <div class="mb-5 flex items-center justify-between text-xs sm:text-sm text-neutral-500">
+            <span id="productCount">Chargement...</span>
+            <button id="resetFiltersBtn" class="hidden text-brand-gold-dark font-semibold hover:underline">Réinitialiser les filtres</button>
+        </div>
+
+        <!-- Grille de produits -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Cartes injectées par JS -->
+        </div>
+
+        <!-- État vide -->
+        <div id="emptyState" class="hidden text-center py-14 bg-white rounded-3xl border border-dashed border-neutral-300">
+            <i class="fa-solid fa-box-open text-3xl text-neutral-300 mb-3"></i>
+            <h3 class="font-serif text-xl font-bold text-brand-dark">Aucun article trouvé</h3>
+            <p class="text-sm text-neutral-500 mt-1">Essayez un autre mot-clé ou changez de catégorie.</p>
+            <button onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 bg-brand-dark text-white text-sm font-medium rounded-full hover:bg-brand-gold hover:text-brand-dark transition-colors">
+                Tout afficher
+            </button>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-brand-dark text-neutral-300 py-10 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10 text-center md:text-left">
+                <div>
+                    <span class="font-serif text-2xl font-bold text-white">Grâce Shop</span>
+                    <p class="text-xs text-neutral-400 mt-1">Abidjan, Côte d'Ivoire • Livraison rapide dans toutes les communes</p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2 text-xs font-semibold">
+                    <span class="px-3 py-1.5 rounded-lg bg-white/10">Wave</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white/10">Orange Money</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white/10">MTN MoMo</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white/10">Moov Money</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-white/10">Cash à la livraison</span>
+                </div>
+            </div>
+            <p class="text-center text-xs text-neutral-500 pt-6">&copy; 2026 Grâce Shop Côte d'Ivoire. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         MODALE DE ZOOM PRODUIT
+         ========================================== -->
+    <div id="zoomModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl animate-fade-in">
+            <button id="closeZoomBtn" aria-label="Fermer" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/90 text-brand-dark hover:bg-brand-dark hover:text-white flex items-center justify-center shadow transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="bg-brand-beige flex items-center justify-center max-h-[70vh] overflow-hidden">
+                <img id="zoomImage" src="" alt="Aperçu produit" class="w-full h-full max-h-[65vh] object-contain">
+            </div>
+            <div class="p-4 sm:p-5 flex items-center justify-between gap-4 border-t border-neutral-200">
+                <div>
+                    <p id="zoomCategory" class="text-[11px] uppercase tracking-wider font-semibold text-brand-gold-dark"></p>
+                    <h3 id="zoomTitle" class="font-serif text-lg sm:text-xl font-bold text-brand-dark"></h3>
+                </div>
+                <div id="zoomPrice" class="font-bold text-lg text-brand-dark whitespace-nowrap"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PANIER LATÉRAL (DRAWER)
+         ========================================== -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-neutral-200 bg-brand-cream">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-brand-gold-dark"></i>
+                <h2 class="font-serif text-xl font-bold text-brand-dark">Mon Panier</h2>
+                <span id="drawerCount" class="text-xs font-bold bg-brand-dark text-white px-2 py-0.5 rounded-full">0</span>
+            </div>
+            <button id="closeCartBtn" aria-label="Fermer le panier" class="w-9 h-9 rounded-full hover:bg-neutral-200 flex items-center justify-center text-neutral-600 transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <div id="cartItems" class="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+            <!-- Articles injectés par JS -->
+        </div>
+
+        <div class="border-t border-neutral-200 bg-brand-cream px-5 py-4 space-y-3">
+            <div>
+                <label for="cartCommuneSelect" class="block text-xs font-semibold uppercase tracking-wider text-neutral-600 mb-1">
+                    <i class="fa-solid fa-location-dot text-brand-gold-dark mr-1"></i> Commune de livraison
+                </label>
+                <select id="cartCommuneSelect" class="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm font-medium focus:border-brand-gold focus:outline-none"></select>
+            </div>
+            <div class="space-y-1 text-sm">
+                <div class="flex justify-between text-neutral-600">
+                    <span>Sous-total</span>
+                    <span id="cartSubtotal" class="font-semibold text-brand-dark">0 FCFA</span>
+                </div>
+                <div class="flex justify-between text-neutral-600">
+                    <span>Livraison</span>
+                    <span id="cartShipping" class="font-semibold text-brand-dark">0 FCFA</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-brand-dark pt-2 border-t border-neutral-200">
+                    <span>Total général</span>
+                    <span id="cartTotal" class="text-brand-gold-dark text-lg">0 FCFA</span>
+                </div>
+            </div>
+            <button id="openCheckoutBtn" class="w-full py-3.5 bg-brand-dark hover:bg-brand-charcoal disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold rounded-xl flex items-center justify-center gap-2 transition-all shadow">
+                Passer la commande <i class="fa-solid fa-arrow-right text-brand-gold"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==========================================
+         MODALE TUNNEL DE COMMANDE (CHECKOUT)
+         ========================================== -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+        <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" id="checkoutBackdrop"></div>
+        <div class="relative min-h-screen flex items-center justify-center p-4">
+            <div class="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl overflow-hidden animate-fade-in">
+                <div class="flex items-center justify-between px-6 py-4 bg-brand-dark text-white">
+                    <div>
+                        <h3 class="font-serif text-xl font-bold">Finaliser ma commande</h3>
+                        <p class="text-xs text-neutral-300">Renseignez vos informations et votre mode de paiement</p>
+                    </div>
+                    <button id="closeCheckoutBtn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <form id="checkoutForm" class="p-5 sm:p-6 max-h-[82vh] overflow-y-auto space-y-5">
+                    <!-- Résumé du montant -->
+                    <div class="flex items-center justify-between bg-brand-gold-light border border-brand-gold/40 rounded-2xl px-4 py-3 text-sm">
+                        <span id="checkoutSummaryText" class="font-medium text-brand-dark">0 article(s)</span>
+                        <span id="checkoutSummaryTotal" class="font-bold text-lg text-brand-dark">0 FCFA</span>
+                    </div>
+
+                    <!-- Coordonnées -->
+                    <div class="space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-500">1. Vos coordonnées</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Nom complet *</label>
+                                <input type="text" id="custName" required placeholder="Ex: Koné Aminata"
+                                    class="w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-sm focus:border-brand-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Téléphone *</label>
+                                <input type="tel" id="custPhone" required placeholder="Ex: 07 00 00 00 00"
+                                    class="w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-sm focus:border-brand-gold focus:outline-none">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Commune *</label>
+                                <select id="checkoutCommuneSelect" class="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2.5 text-sm focus:border-brand-gold focus:outline-none"></select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold mb-1">Quartier / Repère *</label>
+                                <input type="text" id="custAddress" required placeholder="Ex: Angré 8e tranche, près pharmacie"
+                                    class="w-full rounded-xl border border-neutral-300 px-3.5 py-2.5 text-sm focus:border-brand-gold focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mode de paiement -->
+                    <div class="space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-500">2. Mode de paiement</h4>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payMethod" value="wave" class="peer sr-only" checked>
+                                <div class="p-2.5 rounded-xl border-2 border-neutral-200 peer-checked:border-[#1DC2F2] peer-checked:bg-[#1DC2F2]/10 text-center text-xs font-bold transition-all">
+                                    Wave
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payMethod" value="orange" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border-2 border-neutral-200 peer-checked:border-[#FF7900] peer-checked:bg-[#FF7900]/10 text-center text-xs font-bold transition-all">
+                                    Orange Money
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payMethod" value="mtn" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border-2 border-neutral-200 peer-checked:border-[#E5B800] peer-checked:bg-[#FFCC00]/15 text-center text-xs font-bold transition-all">
+                                    MTN MoMo
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payMethod" value="moov" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border-2 border-neutral-200 peer-checked:border-[#0066CC] peer-checked:bg-[#0066CC]/10 text-center text-xs font-bold transition-all">
+                                    Moov Money
+                                </div>
+                            </label>
+                            <label class="cursor-pointer col-span-2">
+                                <input type="radio" name="payMethod" value="cash" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border-2 border-neutral-200 peer-checked:border-brand-dark peer-checked:bg-neutral-100 text-center text-xs font-bold transition-all">
+                                    Paiement à la livraison (Cash)
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Instructions Mobile Money dynamiques -->
+                        <div id="paymentInfoBox" class="rounded-2xl p-4 bg-brand-cream border border-neutral-200 space-y-2.5"></div>
+                    </div>
+
+                    <!-- Bouton principal WhatsApp -->
+                    <button type="submit" class="w-full py-3.5 bg-[#25D366] hover:bg-[#1EB958] text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-lg transition-all active:scale-[0.99]">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        Confirmer la commande sur WhatsApp
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteneur de notifications Toast -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==========================================
+         SCRIPT PRINCIPAL & CONFIGURATION
+         ========================================== -->
+    <script>
+        /* =====================================================================
+           CONFIGURATION DE LA BOUTIQUE (MODIFIEZ VOS NUMÉROS ICI)
+           ===================================================================== */
+        const SHOP_CONFIG = {
+            // Votre numéro WhatsApp au format international SANS "+" ni espaces (ex: "2250701020304")
+            whatsappNumber: "2250554164422",
+
+            // Vos numéros Mobile Money affichés lors du passage de commande
+            wave: "07 87 22 39 17",
+            orange: "07 87 22 39 17",
+            mtn: "05 00 00 00 00",
+            moov: "01 04 08 08 36",
+
+            // Frais de livraison en FCFA par commune (Abidjan & Grand-Bassam)
+            deliveryFees: {
+                "Cocody": 1500,
+                "Yopougon": 1500,
+                "Bingerville": 2000,
+                "Abobo": 2000,
+                "Marcory": 1500,
+                "Treichville": 1500,
+                "Koumassi": 1500,
+                "Plateau": 1500,
+                "Port-Bouët": 2000,
+                "Adjamé": 1500,
+                "Attécoubé": 2000,
+                "Anyama": 2500,
+                "Grand-Bassam": 3000
+            }
+        };
+
+        /* =====================================================================
+           CATALOGUE EXACT DES 6 PRODUITS (NOMS DE FICHIERS LOCAUX EXACTS)
+           ===================================================================== */
+        const products = [
+            {
+                id: "sac-de-luxe-3-en-1",
+                name: "Sac de luxe 3 en 1",
+                category: "Sacs Femme",
+                price: 11500,
+                colors: ["Noir", "Marron", "Bleu"],
+                image: "A2_sac de luxe 3 en 1 noir.jpeg",
+                images: {
+                    "Noir": "A2_sac de luxe 3 en 1 noir.jpeg",
+                    "Marron": "A3_sac de luxe 3 en 1 marron.jpeg",
+                    "Bleu": "A1_sac de luxe 3 en 1 Bleu.jpeg"
+                }
+            },
+            {
+                id: "sac-de-luxe-2-en-1",
+                name: "Sac de luxe 2 en 1",
+                category: "Sacs Femme",
+                price: 12000,
+                colors: ["Noir", "Marron", "Bleu ciel"],
+                image: "A5_sac de luxe 2 en 1 Noir.jpeg",
+                images: {
+                    "Noir": "A5_sac de luxe 2 en 1 Noir.jpeg",
+                    "Marron": "A6_sac de luxe 2 en 1 marron.jpeg",
+                    "Bleu ciel": "A4_sac de luxe 2 en 1 Bleu ciel.jpeg"
+                }
+            },
+            {
+                id: "sac-jeep-3-en-1",
+                name: "Sac Jeep 3 en 1",
+                category: "Sacs Homme",
+                price: 9500,
+                colors: ["Marron", "Noir"],
+                image: "A7_sac Jeep 3 en 1 marron.jpeg",
+                images: {
+                    "Marron": "A7_sac Jeep 3 en 1 marron.jpeg",
+                    "Noir": "A9_sac Jeep 3 en 1 noir.jpeg"
+                }
+            },
+            {
+                id: "gaine-bbl-sculptante",
+                name: "Gaine BBL sculptante",
+                category: "Gaines & Lingerie",
+                price: 10000,
+                sizes: ["S", "M", "L", "XL", "2XL", "3XL", "4XL"],
+                image: "A8_Gaine BBL 1.jpeg",
+                gallery: [
+                    "A8_Gaine BBL 1.jpeg",
+                    "A10_Gaine BBL 2.jpeg",
+                    "A11_Gaine BBL 3.jpeg",
+                    "A12_Gaine BBL 4.jpeg"
+                ]
+            },
+            {
+                id: "mocassin-clarks-homme",
+                name: "Mocassin Clarks Homme",
+                category: "Chaussures Homme",
+                price: 10000,
+                colors: ["Marron", "Bleu"],
+                sizes: ["40", "41", "42", "43", "44", "45"],
+                image: "A136_MOCASSIN MARRON.jpeg",
+                images: {
+                    "Marron": "A136_MOCASSIN MARRON.jpeg",
+                    "Bleu": "A15_MOCASSIN BLEU.jpeg"
+                }
+            },
+            {
+                id: "sneakers-fashion-homme",
+                name: "Sneakers Fashion Homme",
+                category: "Chaussures Homme",
+                price: 10000,
+                colors: ["Noir"],
+                sizes: ["40", "41", "42", "43", "44"],
+                image: "A14_FASHON NOIR.jpeg",
+                images: {
+                    "Noir": "A14_FASHON NOIR.jpeg"
+                }
+            }
+        ];
+
+        // Pastilles couleur visuelles
+        const COLOR_SWATCHES = {
+            "Noir": "#1a1a1a",
+            "Marron": "#7C4D34",
+            "Bleu": "#2D5A88",
+            "Bleu ciel": "#87CEEB"
+        };
+
+        const CATEGORIES = ["Tout", "Sacs Femme", "Sacs Homme", "Gaines & Lingerie", "Chaussures Homme"];
+
+        // État global
+        const state = {
+            category: "Tout",
+            search: "",
+            selectedCommune: Object.keys(SHOP_CONFIG.deliveryFees)[0],
+            activeImages: {},
+            selectedColors: {},
+            selectedSizes: {},
+            cart: []
+        };
+
+        // Initialiser les sélections par défaut pour chaque produit
+        products.forEach(p => {
+            state.activeImages[p.id] = p.image;
+            if (p.colors && p.colors.length) state.selectedColors[p.id] = p.colors[0];
+            if (p.sizes && p.sizes.length) state.selectedSizes[p.id] = p.sizes[0];
+        });
+
+        // Charger le panier sauvegardé
+        try {
+            const saved = localStorage.getItem("grace_shop_cart_v3");
+            if (saved) state.cart = JSON.parse(saved);
+        } catch (e) {}
+
+        function saveCart() {
+            try { localStorage.setItem("grace_shop_cart_v3", JSON.stringify(state.cart)); } catch (e) {}
+        }
+
+        function formatFCFA(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+        }
+
+        // Fallback SVG élégant affichant le nom exact du fichier attendu si l'image locale ne charge pas
+        function createPlaceholderDataUri(filename, title) {
+            const escapeXml = (str) => String(str).replace(/[<>&'"]/g, c => ({
+                '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;'
+            }[c]));
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480" viewBox="0 0 600 480">
+                <rect width="600" height="480" fill="#F3EEE6"/>
+                <rect x="24" y="24" width="552" height="432" rx="22" fill="#FAF8F5" stroke="#C5A059" stroke-width="2" stroke-dasharray="10 7"/>
+                <text x="300" y="200" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="bold" fill="#161616">${escapeXml(title)}</text>
+                <text x="300" y="248" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#9E7D3B">Image locale introuvable :</text>
+                <text x="300" y="280" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#2A2A2A">${escapeXml(filename)}</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        function handleImgError(imgEl, filename, title) {
+            imgEl.onerror = null;
+            imgEl.src = createPlaceholderDataUri(filename, title);
+        }
+
+        // Notification Toast
+        function showToast(msg) {
+            const container = document.getElementById("toastContainer");
+            const el = document.createElement("div");
+            el.className = "pointer-events-auto flex items-center gap-2.5 bg-brand-dark text-white px-4 py-3 rounded-2xl shadow-xl border border-brand-gold/40 text-xs sm:text-sm font-medium animate-fade-in";
+            el.innerHTML = `<i class="fa-solid fa-circle-check text-brand-gold"></i><span>${msg}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                el.style.transition = "opacity 0.3s ease";
+                setTimeout(() => el.remove(), 300);
+            }, 2600);
+        }
+
+        // Rendu des filtres de catégories
+        function renderCategories() {
+            const el = document.getElementById("categoryFilters");
+            el.innerHTML = CATEGORIES.map(cat => {
+                const active = state.category === cat;
+                return `<button onclick="setCategory('${cat}')"
+                    class="whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                        active
+                            ? "bg-brand-dark text-brand-gold shadow-sm"
+                            : "bg-white text-neutral-600 border border-neutral-200 hover:border-brand-gold"
+                    }">${cat}</button>`;
+            }).join("");
+        }
+
+        function setCategory(cat) {
+            state.category = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        function resetAllFilters() {
+            state.category = "Tout";
+            state.search = "";
+            document.getElementById("searchDesktop").value = "";
+            document.getElementById("searchMobile").value = "";
+            renderCategories();
+            renderProducts();
+        }
+
+        // Rendu des cartes produits
+        function renderProducts() {
+            const grid = document.getElementById("productGrid");
+            const empty = document.getElementById("emptyState");
+            const countEl = document.getElementById("productCount");
+            const resetBtn = document.getElementById("resetFiltersBtn");
+
+            const q = state.search.trim().toLowerCase();
+            const list = products.filter(p => {
+                const okCat = state.category === "Tout" || p.category === state.category;
+                const okQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+                return okCat && okQ;
+            });
+
+            countEl.textContent = `${list.length} article${list.length > 1 ? "s" : ""} affiché${list.length > 1 ? "s" : ""}`;
+            resetBtn.classList.toggle("hidden", !q && state.category === "Tout");
+
+            if (!list.length) {
+                grid.innerHTML = "";
+                empty.classList.remove("hidden");
+                return;
+            }
+            empty.classList.add("hidden");
+
+            grid.innerHTML = list.map(p => {
+                const activeImg = state.activeImages[p.id];
+                const safeTitle = p.name.replace(/'/g, "\\'");
+                const safeActiveImg = activeImg.replace(/'/g, "\\'");
+
+                return `
+                <article class="group bg-white rounded-3xl border border-neutral-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-gold/50 transition-all duration-300 flex flex-col">
+                    <!-- Image principale avec zoom -->
+                    <div class="relative aspect-[4/3.6] bg-brand-beige overflow-hidden cursor-zoom-in" onclick="openZoom('${p.id}')">
+                        <img src="${activeImg}" alt="${p.name}"
+                             onerror="handleImgError(this, '${safeActiveImg}', '${safeTitle}')"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur text-[11px] font-bold text-brand-dark shadow-sm">
+                            ${p.category}
+                        </span>
+                        <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-brand-dark/90 text-brand-gold text-xs font-bold shadow">
+                            ${formatFCFA(p.price)}
+                        </span>
+                    </div>
+
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col gap-3">
+                        <h3 class="font-serif font-bold text-lg text-brand-dark leading-snug">${p.name}</h3>
+
+                        <!-- Sélecteur de couleurs -->
+                        ${p.colors && p.colors.length ? `
+                        <div>
+                            <p class="text-[11px] text-neutral-500 mb-1.5">Couleur : <strong class="text-brand-dark">${state.selectedColors[p.id]}</strong></p>
+                            <div class="flex flex-wrap gap-2">
+                                ${p.colors.map(colorName => {
+                                    const active = state.selectedColors[p.id] === colorName;
+                                    const imgFile = (p.images && p.images[colorName]) ? p.images[colorName] : p.image;
+                                    const hex = COLOR_SWATCHES[colorName] || "#555";
+                                    return `<button type="button" onclick="selectColor('${p.id}', '${colorName.replace(/'/g, "\\'")}', '${imgFile.replace(/'/g, "\\'")}')"
+                                        title="${colorName}"
+                                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-all ${
+                                            active ? "border-brand-dark bg-brand-dark text-white" : "border-neutral-200 bg-brand-cream text-neutral-700 hover:border-brand-gold"
+                                        }">
+                                        <span class="w-3 h-3 rounded-full border border-white/60 shadow-inner" style="background:${hex}"></span>
+                                        ${colorName}
+                                    </button>`;
+                                }).join("")}
+                            </div>
+                        </div>` : ""}
+
+                        <!-- Miniatures de galerie (Gaine BBL) -->
+                        ${p.gallery && p.gallery.length ? `
+                        <div>
+                            <p class="text-[11px] text-neutral-500 mb-1.5">Galerie d'images :</p>
+                            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+                                ${p.gallery.map(imgFile => {
+                                    const active = activeImg === imgFile;
+                                    const safeFile = imgFile.replace(/'/g, "\\'");
+                                    return `<button type="button" onclick="selectGalleryImage('${p.id}', '${safeFile}')"
+                                        class="w-12 h-12 rounded-lg overflow-hidden border-2 flex-shrink-0 transition-all ${active ? "border-brand-gold scale-105" : "border-transparent opacity-75 hover:opacity-100"}">
+                                        <img src="${imgFile}" alt="Vue" onerror="handleImgError(this, '${safeFile}', '${safeTitle}')" class="w-full h-full object-cover">
+                                    </button>`;
+                                }).join("")}
+                            </div>
+                        </div>` : ""}
+
+                        <!-- Sélecteur de tailles / pointures -->
+                        ${p.sizes && p.sizes.length ? `
+                        <div>
+                            <p class="text-[11px] text-neutral-500 mb-1.5">${p.category === "Chaussures Homme" ? "Pointure" : "Taille"} : <strong class="text-brand-dark">${state.selectedSizes[p.id]}</strong></p>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${p.sizes.map(s => {
+                                    const active = state.selectedSizes[p.id] === s;
+                                    return `<button type="button" onclick="selectSize('${p.id}', '${s}')"
+                                        class="min-w-[34px] px-2 py-1 text-xs font-semibold rounded-lg border transition-all ${
+                                            active ? "bg-brand-dark text-brand-gold border-brand-dark" : "bg-white text-neutral-700 border-neutral-200 hover:border-brand-gold"
+                                        }">${s}</button>`;
+                                }).join("")}
+                            </div>
+                        </div>` : ""}
+
+                        <button type="button" onclick="addToCart('${p.id}')"
+                            class="mt-auto w-full py-3 rounded-xl bg-brand-dark hover:bg-brand-gold hover:text-brand-dark text-white text-sm font-semibold flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm">
+                            <i class="fa-solid fa-cart-plus"></i> Ajouter au panier
+                        </button>
+                    </div>
+                </article>`;
+            }).join("");
+        }
+
+        function selectColor(productId, colorName, imageFile) {
+            state.selectedColors[productId] = colorName;
+            state.activeImages[productId] = imageFile;
+            renderProducts();
+        }
+
+        function selectGalleryImage(productId, imageFile) {
+            state.activeImages[productId] = imageFile;
+            renderProducts();
+        }
+
+        function selectSize(productId, size) {
+            state.selectedSizes[productId] = size;
+            renderProducts();
+        }
+
+        // Modale de zoom
+        function openZoom(productId) {
+            const p = products.find(x => x.id === productId);
+            if (!p) return;
+            const imgFile = state.activeImages[p.id];
+            const zoomImg = document.getElementById("zoomImage");
+            zoomImg.onerror = () => handleImgError(zoomImg, imgFile, p.name);
+            zoomImg.src = imgFile;
+            document.getElementById("zoomCategory").textContent = p.category;
+            document.getElementById("zoomTitle").textContent = p.name;
+            document.getElementById("zoomPrice").textContent = formatFCFA(p.price);
+            document.getElementById("zoomModal").classList.remove("hidden");
+        }
+
+        function closeZoom() {
+            document.getElementById("zoomModal").classList.add("hidden");
+        }
+
+        // Panier
+        function addToCart(productId) {
+            const p = products.find(x => x.id === productId);
+            if (!p) return;
+            const color = p.colors ? state.selectedColors[p.id] : "";
+            const size = p.sizes ? state.selectedSizes[p.id] : "";
+            const image = state.activeImages[p.id];
+
+            const existing = state.cart.find(item => item.productId === productId && item.color === color && item.size === size);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ productId, name: p.name, price: p.price, color, size, image, qty: 1 });
+            }
+
+            saveCart();
+            updateCartUI(true);
+            const variant = [color, size ? `Taille ${size}` : ""].filter(Boolean).join(" • ");
+            showToast(`${p.name}${variant ? ` (${variant})` : ""} ajouté !`);
+        }
+
+        function changeQty(idx, delta) {
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeItem(idx) {
+            state.cart.splice(idx, 1);
+            saveCart();
+            updateCartUI();
+        }
+
+        function getTotals() {
+            const subtotal = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const shipping = state.cart.length ? (SHOP_CONFIG.deliveryFees[state.selectedCommune] || 0) : 0;
+            const total = subtotal + shipping;
+            const count = state.cart.reduce((s, i) => s + i.qty, 0);
+            return { subtotal, shipping, total, count };
+        }
+
+        function renderCommuneSelects() {
+            const options = Object.entries(SHOP_CONFIG.deliveryFees).map(([commune, fee]) =>
+                `<option value="${commune}" ${commune === state.selectedCommune ? "selected" : ""}>${commune} (+${formatFCFA(fee)})</option>`
+            ).join("");
+            document.getElementById("cartCommuneSelect").innerHTML = options;
+            document.getElementById("checkoutCommuneSelect").innerHTML = options;
+        }
+
+        function updateCartUI(bump = false) {
+            const { subtotal, shipping, total, count } = getTotals();
+            const badge = document.getElementById("cartBadge");
+            badge.textContent = count;
+            if (bump) {
+                badge.classList.remove("animate-bump");
+                void badge.offsetWidth;
+                badge.classList.add("animate-bump");
+            }
+            document.getElementById("drawerCount").textContent = count;
+            document.getElementById("cartSubtotal").textContent = formatFCFA(subtotal);
+            document.getElementById("cartShipping").textContent = formatFCFA(shipping);
+            document.getElementById("cartTotal").textContent = formatFCFA(total);
+            document.getElementById("openCheckoutBtn").disabled = state.cart.length === 0;
+
+            const container = document.getElementById("cartItems");
+            if (!state.cart.length) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-neutral-400">
+                        <i class="fa-solid fa-bag-shopping text-4xl mb-3 opacity-40"></i>
+                        <p class="font-serif text-lg font-bold text-brand-dark">Votre panier est vide</p>
+                        <p class="text-xs mt-1">Ajoutez des articles pour commander.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = state.cart.map((item, idx) => {
+                const variant = [item.color, item.size ? `T. ${item.size}` : ""].filter(Boolean).join(" • ");
+                return `
+                <div class="flex gap-3 p-3 rounded-2xl border border-neutral-200 bg-white">
+                    <img src="${item.image}" alt="${item.name}"
+                         onerror="handleImgError(this, '${item.image.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}')"
+                         class="w-16 h-20 rounded-xl object-cover flex-shrink-0 bg-brand-beige">
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h4 class="text-sm font-semibold text-brand-dark leading-tight">${item.name}</h4>
+                                ${variant ? `<p class="text-[11px] text-neutral-500 mt-0.5">${variant}</p>` : ""}
+                            </div>
+                            <button onclick="removeItem(${idx})" class="text-neutral-400 hover:text-red-500 text-xs p-1"><i class="fa-solid fa-trash-can"></i></button>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <div class="flex items-center gap-2 bg-brand-cream rounded-lg p-0.5">
+                                <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded bg-white text-xs font-bold shadow-sm hover:bg-brand-gold">-</button>
+                                <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                                <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded bg-white text-xs font-bold shadow-sm hover:bg-brand-gold">+</button>
+                            </div>
+                            <span class="text-sm font-bold text-brand-dark">${formatFCFA(item.price * item.qty)}</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join("");
+        }
+
+        function openCart() {
+            document.getElementById("cartOverlay").classList.remove("hidden");
+            document.getElementById("cartDrawer").classList.remove("translate-x-full");
+            document.body.classList.add("overflow-hidden");
+        }
+
+        function closeCart() {
+            document.getElementById("cartOverlay").classList.add("hidden");
+            document.getElementById("cartDrawer").classList.add("translate-x-full");
+            document.body.classList.remove("overflow-hidden");
+        }
+
+// Tunnel de commande & Mobile Money
+        function updatePaymentInfoBox() {
+            const method = document.querySelector('input[name="payMethod"]:checked')?.value || "wave";
+            const box = document.getElementById("paymentInfoBox");
+            const { total, count } = getTotals();
+
+            document.getElementById("checkoutSummaryText").textContent = `${count} article${count > 1 ? "s" : ""} • Livraison ${state.selectedCommune}`;
+            document.getElementById("checkoutSummaryTotal").textContent = formatFCFA(total);
+
+            if (method === "cash") {
+                box.innerHTML = `<p class="text-xs text-neutral-700 leading-relaxed"><i class="fa-solid fa-hand-holding-dollar text-brand-gold-dark mr-1.5"></i>Vous réglez <strong>${formatFCFA(total)}</strong> en espèces directement au livreur à la réception de votre colis.</p>`;
+                return;
+            }
+
+            const labels = { wave: "Wave", orange: "Orange Money", mtn: "MTN MoMo", moov: "Moov Money" };
+            const number = SHOP_CONFIG[method];
+
+            box.innerHTML = `
+                <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-xl border border-neutral-200">
+                    <div>
+                        <p class="text-[11px] text-neutral-500">Numéro ${labels[method]} :</p>
+                        <p class="text-base font-bold tracking-wider text-brand-dark">${number}</p>
+                    </div>
+                    <button type="button" onclick="copyText('${number}')" class="px-3 py-1.5 rounded-lg bg-brand-cream hover:bg-brand-gold-light text-xs font-semibold text-brand-dark border border-neutral-200 transition-colors">
+                        <i class="fa-regular fa-copy mr-1"></i> Copier
+                    </button>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-neutral-600 mb-1">Référence de transaction (optionnel)</label>
+                    <input type="text" id="txRef" placeholder="Ex: ID SMS reçu après transfert"
+                        class="w-full rounded-xl border border-neutral-300 bg-white px-3 py-2 text-xs focus:border-brand-gold focus:outline-none">
+                </div>
+            `;
+        }
+
+        function copyText(text) {
+            const clean = text.replace(/\s+/g, "");
+            const ta = document.createElement("textarea");
+            ta.value = clean;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast(`Numéro ${text} copié !`);
+        }
+
+        function openCheckout() {
+            if (!state.cart.length) return;
+            closeCart();
+            renderCommuneSelects();
+            updatePaymentInfoBox();
+            document.getElementById("checkoutModal").classList.remove("hidden");
+            document.body.classList.add("overflow-hidden");
+        }
+
+        function closeCheckout() {
+            document.getElementById("checkoutModal").classList.add("hidden");
+            document.body.classList.remove("overflow-hidden");
+        }
+
+        // Initialisation
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCategories();
+            renderProducts();
+            renderCommuneSelects();
+            updateCartUI();
+
+            // Recherche synchronisée desktop / mobile
+            const onSearch = (e) => {
+                state.search = e.target.value;
+                document.getElementById("searchDesktop").value = state.search;
+                document.getElementById("searchMobile").value = state.search;
+                renderProducts();
+            };
+            document.getElementById("searchDesktop").addEventListener("input", onSearch);
+            document.getElementById("searchMobile").addEventListener("input", onSearch);
+            document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
+
+            // Zoom
+            document.getElementById("closeZoomBtn").addEventListener("click", closeZoom);
+            document.getElementById("zoomModal").addEventListener("click", (e) => {
+                if (e.target.id === "zoomModal") closeZoom();
+            });
+
+            // Panier
+            document.getElementById("openCartBtn").addEventListener("click", openCart);
+            document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+            document.getElementById("cartOverlay").addEventListener("click", closeCart);
+
+            // Synchronisation commune
+            const onCommuneChange = (e) => {
+                state.selectedCommune = e.target.value;
+                document.getElementById("cartCommuneSelect").value = state.selectedCommune;
+                document.getElementById("checkoutCommuneSelect").value = state.selectedCommune;
+                updateCartUI();
+                updatePaymentInfoBox();
+            };
+            document.getElementById("cartCommuneSelect").addEventListener("change", onCommuneChange);
+            document.getElementById("checkoutCommuneSelect").addEventListener("change", onCommuneChange);
+
+            // Tunnel de commande
+            document.getElementById("openCheckoutBtn").addEventListener("click", openCheckout);
+            document.getElementById("closeCheckoutBtn").addEventListener("click", closeCheckout);
+            document.getElementById("checkoutBackdrop").addEventListener("click", closeCheckout);
+            document.querySelectorAll('input[name="payMethod"]').forEach(r => r.addEventListener("change", updatePaymentInfoBox));
+
+            // Envoi de commande via WhatsApp
+            document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = document.getElementById("custName").value.trim();
+                const phone = document.getElementById("custPhone").value.trim();
+                const address = document.getElementById("custAddress").value.trim();
+                const payKey = document.querySelector('input[name="payMethod"]:checked')?.value || "wave";
+                const payLabels = {
+                    wave: "Wave",
+                    orange: "Orange Money",
+                    mtn: "MTN MoMo",
+                    moov: "Moov Money",
+                    cash: "Paiement à la livraison (Cash)"
+                };
+                const txRef = document.getElementById("txRef")?.value.trim() || "";
+
+                const { subtotal, shipping, total } = getTotals();
+                const lines = state.cart.map(i => {
+                    const v = [i.color, i.size ? `T.${i.size}` : ""].filter(Boolean).join(", ");
+                    return `• ${i.qty}x ${i.name}${v ? ` (${v})` : ""} — ${formatFCFA(i.price * i.qty)}`;
+                }).join("\n");
+
+                const msg =
+`Bonjour *Grâce Shop*, je souhaite commander :
+
+*ARTICLES :*
+${lines}
+
+*Sous-total :* ${formatFCFA(subtotal)}
+*Livraison (${state.selectedCommune}) :* ${formatFCFA(shipping)}
+*TOTAL :* ${formatFCFA(total)}
+
+*PAIEMENT :* ${payLabels[payKey]}${txRef ? `\n*Réf. transaction :* ${txRef}` : ""}
+
+*CLIENT :*
+• Nom : ${name}
+• Tél : ${phone}
+• Adresse : ${state.selectedCommune}, ${address}`;
+
+                const url = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+                window.open(url, "_blank", "noopener,noreferrer");
+                closeCheckout();
+                showToast("Redirection vers WhatsApp...");
+            });
+        });
+    </script>
+</body>
+</html>
+```
